@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>VICE CITY ENGINE</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="3D game viewport"></canvas>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">VC</span><div><strong>VICE CITY</strong><small>OPEN WORLD ENGINE</small></div></div>
+      <div class="top-status"><span class="live-dot"></span><span id="engine-status">ENGINE READY</span><span class="version">BUILD 0.1.0</span></div>
+      <button class="icon-button" id="pause-button" aria-label="Pause game">Ⅱ</button>
+    </header>
+
+    <aside class="left-panel glass">
+      <div class="panel-kicker">CURRENT OBJECTIVE</div>
+      <h1 id="mission-title">A NEW START</h1>
+      <p id="mission-description">Find the marked location and begin your first job.</p>
+      <div class="objective-progress"><span id="objective-progress"></span></div>
+      <div class="objective-count" id="objective-count">0 / 2 OBJECTIVES</div>
+      <div class="mission-list" id="mission-list"></div>
+      <button class="primary-button" id="start-mission">START MISSION</button>
+    </aside>
+
+    <aside class="right-panel glass">
+      <div class="panel-kicker">PLAYER STATUS</div>
+      <div class="stat-row"><span>HEALTH</span><strong id="health-value">100</strong></div>
+      <div class="meter"><i id="health-meter"></i></div>
+      <div class="stat-row"><span>STAMINA</span><strong id="stamina-value">100</strong></div>
+      <div class="meter stamina"><i id="stamina-meter"></i></div>
+      <div class="stat-row"><span>VEHICLE</span><strong id="vehicle-state">ON FOOT</strong></div>
+      <div class="stat-row"><span>WORLD TIME</span><strong id="world-time">08:00</strong></div>
+      <div class="stat-row"><span>LOCATION</span><strong id="location-name">DOWNTOWN</strong></div>
+    </aside>
+
+    <div class="bottom-left glass controls-hint">
+      <span><kbd>W A S D</kbd> MOVE</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>F</kbd> ENTER / EXIT CAR</span><span><kbd>MOUSE</kbd> LOOK</span>
+    </div>
+
+    <div class="bottom-right glass minimap-wrap">
+      <div class="minimap-label">CITY MAP <span>● LIVE</span></div>
+      <canvas id="minimap" width="180" height="180"></canvas>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal glass">
+        <div class="panel-kicker">SYSTEM MENU</div>
+        <h2>PAUSED</h2>
+        <p>Take a breath. The city can wait.</p>
+        <button class="primary-button" id="resume-button">RESUME GAME</button>
+        <button class="secondary-button" id="save-button">SAVE PROGRESS</button>
+        <button class="secondary-button" id="reset-button">RESET SAVE</button>
+        <div class="settings-row"><label for="quality-select">GRAPHICS QUALITY</label><select id="quality-select"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+      </div>
+    </div>
+
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-brand">VICE CITY <span>ENGINE</span></div>
+      <div class="loading-track"><i></i></div>
+      <p>GENERATING CITY ENVIRONMENT</p>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+  <script>
+    window.addEventListener('error', function (event) {
+      const status = document.getElementById('engine-status');
+      if (status && event.message) status.textContent = 'ERROR: ' + event.message;
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      const status = document.getElementById('engine-status');
+      if (status) status.textContent = 'ENGINE LOAD ERROR';
+      console.error('VICE CITY ENGINE:', event.reason);
+    });
+  </script>
+</body>
+</html>
